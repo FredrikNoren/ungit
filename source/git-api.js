@@ -64,7 +64,10 @@ exports.registerApi = (env) => {
         logger.debug(`[${this.watcherId}] path does not exist`, item);
         return;
       }
-      const watcher = chokidar.watch(item, { ignored: filter });
+      const watcher = chokidar.watch(item, {
+        ignored: filter,
+        ignorePermissionErrors: config.ignoreWatcherPermissionErrors,
+      });
       const changed = (changedPath) => {
         logger.silly(`[${this.watcherId}] ${name}`, changedPath);
         this.emit(name, changedPath);
