@@ -169,7 +169,7 @@ const defaultConfig = {
   // when false, disable numstats durin status for performance.  see #1193
   isEnableNumStat: true,
 
-  // If false, inaccessible directory will crash the server. True to ignore EACCESS errors
+  // If false, inaccessible directories will crash the server and log the directory; true will silently ignore these errors
   ignoreWatcherPermissionErrors: false,
 };
 
@@ -328,7 +328,7 @@ const argv = yargs
   .boolean('isEnableNumStat')
   .describe(
     'ignoreWatcherPermissionErrors',
-    'If false, inaccessible directory will crash the server. True to ignore EACCESS errors'
+    'If false (default), inaccessible directories will crash the server and log the directory; true will silently ignore these errors'
   )
   .boolean('ignoreWatcherPermissionErrors');
 const argvConfig = argv.argv;
