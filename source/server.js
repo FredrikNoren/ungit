@@ -12,6 +12,7 @@ const path = require('path');
 const fs = require('fs').promises;
 const signals = require('signals');
 const os = require('os');
+const crypto = require('crypto');
 const cache = require('./utils/cache');
 const UngitPlugin = require('./ungit-plugin');
 const serveStatic = require('serve-static');
@@ -131,7 +132,7 @@ if (config.authentication) {
       store: new MemoryStore({
         checkPeriod: 86400000, // prune expired entries every 24h
       }),
-      secret: 'ungit',
+      secret: crypto.randomBytes(32).toString('hex'),
       resave: true,
       saveUninitialized: true,
     })
